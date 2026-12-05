@@ -310,9 +310,11 @@ footer{border-top:1px solid var(--chiziq);padding:48px 0 28px}
 }
 
 /* ============ HERO FOTO ============ */
-.hero-foto{width:100%;max-width:470px;border-radius:24px;object-fit:cover;aspect-ratio:4/3;
-  position:relative;z-index:2;display:block;
-  box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,213,28,.14)}
+.hero-foto{width:100%;max-width:560px;object-fit:cover;aspect-ratio:4/3;
+  position:relative;z-index:2;display:block;border-radius:0;box-shadow:none;
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(ellipse 60% 62% at 52% 57%,#000 40%,rgba(0,0,0,.6) 64%,transparent 82%);
+          mask-image:radial-gradient(ellipse 60% 62% at 52% 57%,#000 40%,rgba(0,0,0,.6) 64%,transparent 82%)}
 .hero-rasm::before{content:"";position:absolute;width:76%;height:66%;border-radius:50%;
   background:radial-gradient(circle,rgba(255,138,30,.42),transparent 68%);filter:blur(42px);z-index:0}
 .hero-rasm.fotosiz::before{opacity:.8}
@@ -346,6 +348,16 @@ footer{border-top:1px solid var(--chiziq);padding:48px 0 28px}
 @media(max-width:1000px){
   .lenta{min-height:340px}
   .lenta-kichik{min-height:260px}
+}
+
+@media(max-width:620px){
+  .nav-ich{gap:10px}
+  .nav-ong .btn{display:none}
+  .logo-mat{font-size:17px}
+  .logo-nishon{width:36px;height:36px}
+  .hero-foto{max-width:100%}
+  .lenta{min-height:260px}
+  .lenta-kichik{min-height:220px}
 }
 
 </style>
