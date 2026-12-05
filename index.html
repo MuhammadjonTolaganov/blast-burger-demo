@@ -201,6 +201,153 @@ footer{border-top:1px solid var(--chiziq);padding:48px 0 28px}
   .fut{grid-template-columns:1fr}
 }
 
+/* ============ OLOVLI FON ============ */
+.grill{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.alov{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+.alov.a1{width:460px;height:380px;right:4%;top:6%;background:radial-gradient(circle,#FF8A1E,transparent 66%)}
+.alov.a2{width:380px;height:320px;right:26%;bottom:-8%;background:radial-gradient(circle,#FF4D1C,transparent 66%);opacity:.34}
+.alov.a3{width:420px;height:340px;left:-6%;top:28%;background:radial-gradient(circle,#2B3EA8,transparent 66%);opacity:.6}
+.chog{position:absolute;bottom:-14px;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,#FFD51C,#FF6A00);opacity:0;box-shadow:0 0 9px 2px rgba(255,138,30,.55)}
+.chog.c1{left:8%}.chog.c2{left:16%}.chog.c3{left:25%}.chog.c4{left:33%}
+.chog.c5{left:42%}.chog.c6{left:50%}.chog.c7{left:58%}.chog.c8{left:66%}
+.chog.c9{left:74%}.chog.c10{left:81%}.chog.c11{left:88%}.chog.c12{left:95%}
+
+/* ============ HERO BURGER ============ */
+.hero-rasm{position:relative;display:grid;place-items:center;min-height:400px}
+.taxta{position:absolute;bottom:14%;width:74%;height:30px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 70%);filter:blur(9px)}
+.brg{width:100%;max-width:400px;position:relative;z-index:2;overflow:visible;display:none}
+.hero-rasm.fotosiz .brg{display:block}
+.hero-rasm.fotosiz .hero-orin{display:none}
+.hero-orin{display:none}
+.brg .bug{fill:none;stroke:#FFF2CC;stroke-width:3.4;stroke-linecap:round;opacity:0}
+.brg .qat{transform-origin:160px 160px}
+.brg .yorug{transform-origin:160px 175px}
+
+/* ============ ZAMONAVIY HOVER ============ */
+.karta,.fil-karta,.plitka>div{position:relative;overflow:hidden;isolation:isolate}
+.karta::after,.fil-karta::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,213,28,.16) 50%,transparent 62%);
+  transform:translateX(-120%);transition:transform .75s cubic-bezier(.2,.75,.3,1)}
+.karta:hover::after,.fil-karta:hover::after{transform:translateX(120%)}
+.karta:hover{border-color:var(--sariq);transform:translateY(-8px);
+  box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,213,28,.35)}
+.karta .narx{transition:transform .26s cubic-bezier(.2,.8,.3,1)}
+.karta:hover .narx{transform:translateX(3px)}
+.qosh{transition:transform .3s cubic-bezier(.2,.9,.3,1.3),background .2s}
+.karta:hover .qosh{transform:rotate(90deg) scale(1.12)}
+
+.chip{position:relative;z-index:0;overflow:hidden}
+.chip::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sariq);
+  transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.2,.8,.3,1)}
+.chip:hover::before{transform:scaleX(1)}
+.chip:hover:not(.aktiv){color:#12183A;border-color:var(--sariq)}
+
+.btn{position:relative;overflow:hidden;z-index:0}
+.btn::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;
+  background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%);
+  transform:translateX(-110%);transition:transform .6s cubic-bezier(.2,.75,.3,1)}
+.btn:hover::before{transform:translateX(110%)}
+.btn-sariq:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(255,213,28,.3)}
+
+.nav-link a{position:relative}
+.nav-link a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;
+  background:var(--sariq);transform:scaleX(0);transition:transform .28s cubic-bezier(.2,.8,.3,1)}
+.nav-link a:hover::after,.nav-link a.aktiv::after{transform:scaleX(1)}
+
+.toifa{transition:background .2s,transform .26s cubic-bezier(.2,.8,.3,1)}
+.toifa:hover{transform:translateY(-4px)}
+.fil-karta:hover{transform:translateY(-7px);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.plitka>div{transition:transform .28s cubic-bezier(.2,.8,.3,1),border-color .2s}
+.plitka>div:hover{transform:translateY(-6px);border-color:var(--sariq)}
+
+@media (prefers-reduced-motion:no-preference){
+  .alov.a1{animation:nafas 9s ease-in-out infinite}
+  .alov.a2{animation:nafas 11s ease-in-out infinite 1.4s}
+  .alov.a3{animation:nafas 13s ease-in-out infinite .7s}
+  @keyframes nafas{0%,100%{transform:scale(1) translate(0,0)}50%{transform:scale(1.18) translate(-18px,-14px)}}
+
+  .chog{animation:uch 7s linear infinite}
+  .chog.c2{animation-duration:9s;animation-delay:1.1s}
+  .chog.c3{animation-duration:6.2s;animation-delay:2.4s}
+  .chog.c4{animation-duration:10s;animation-delay:.6s}
+  .chog.c5{animation-duration:7.6s;animation-delay:3.2s}
+  .chog.c6{animation-duration:8.8s;animation-delay:1.8s}
+  .chog.c7{animation-duration:6.6s;animation-delay:4.1s}
+  .chog.c8{animation-duration:9.4s;animation-delay:2.9s}
+  .chog.c9{animation-duration:7.2s;animation-delay:.3s}
+  .chog.c10{animation-duration:10.6s;animation-delay:3.7s}
+  .chog.c11{animation-duration:6.9s;animation-delay:5s}
+  .chog.c12{animation-duration:8.2s;animation-delay:4.6s}
+  @keyframes uch{
+    0%{transform:translate(0,0) scale(.6);opacity:0}
+    12%{opacity:.9}
+    70%{opacity:.7}
+    100%{transform:translate(34px,-460px) scale(1.1);opacity:0}
+  }
+
+  .hero-rasm{animation:none}
+  .brg{animation:suz 6.5s ease-in-out infinite}
+  .brg .q1{animation:qatlam 5.2s ease-in-out infinite}
+  .brg .q2{animation:qatlam 5.2s ease-in-out infinite .18s}
+  .brg .q3{animation:qatlam 5.2s ease-in-out infinite .36s}
+  .brg .q4{animation:qatlam 5.2s ease-in-out infinite .54s}
+  .brg .q5{animation:qatlam 5.2s ease-in-out infinite .72s}
+  @keyframes qatlam{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+  .brg .yorug{animation:jiz 4s ease-in-out infinite}
+  @keyframes jiz{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+
+  .brg .bug path{animation:bugla 4.4s ease-in-out infinite}
+  .brg .bug path:nth-child(2){animation-delay:.9s}
+  .brg .bug path:nth-child(3){animation-delay:1.7s}
+  @keyframes bugla{
+    0%{opacity:0;transform:translateY(14px) scaleY(.7)}
+    30%{opacity:.5}
+    100%{opacity:0;transform:translateY(-26px) scaleY(1.3)}
+  }
+}
+
+/* ============ HERO FOTO ============ */
+.hero-foto{width:100%;max-width:470px;border-radius:24px;object-fit:cover;aspect-ratio:4/3;
+  position:relative;z-index:2;display:block;
+  box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,213,28,.14)}
+.hero-rasm::before{content:"";position:absolute;width:76%;height:66%;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,138,30,.42),transparent 68%);filter:blur(42px);z-index:0}
+.hero-rasm.fotosiz::before{opacity:.8}
+
+/* ============ PARALLAKS LENTA ============ */
+.lenta{position:relative;margin:92px calc(50% - 50vw);width:100vw;min-height:420px;
+  display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.lenta-kichik{min-height:320px;margin-top:70px;margin-bottom:70px}
+.lenta-fon{position:absolute;inset:-14% 0;z-index:-2}
+.lenta-fon img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.lenta::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(7,12,28,.94),rgba(7,12,28,.62) 45%,rgba(7,12,28,.94)),
+             radial-gradient(900px 400px at 50% 50%,rgba(255,138,30,.2),transparent 70%)}
+.lenta-mat{text-align:center;padding:54px 24px;max-width:720px}
+.lenta-mat h2{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(32px,5vw,58px);
+  line-height:1.03;letter-spacing:-.025em;color:var(--oq)}
+.lenta-mat h2 em{font-style:normal;color:var(--sariq)}
+.lenta-lid{margin-top:16px;color:#C7CEE4;font-size:17px;line-height:1.6}
+.lenta .skript{margin-bottom:10px}
+.manba{padding:18px 0 30px;font-size:12.5px;color:#5C668F;line-height:1.6}
+
+/* ============ KARTA RASMLARI ============ */
+.karta .rasm img{transition:transform .5s cubic-bezier(.2,.8,.3,1),filter .3s}
+.karta:hover .rasm img{transform:scale(1.1) rotate(-1deg);filter:saturate(1.15) brightness(1.05)}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero-foto{animation:suz 7s ease-in-out infinite}
+  .lenta-mat{animation:lentaKir .9s cubic-bezier(.2,.8,.3,1) both}
+  @keyframes lentaKir{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+@media(max-width:1000px){
+  .lenta{min-height:340px}
+  .lenta-kichik{min-height:260px}
+}
+
 </style>
 </head>
 <body>
@@ -247,7 +394,13 @@ footer{border-top:1px solid var(--chiziq);padding:48px 0 28px}
 </nav>
 
 <header class="hero">
-  <div class="wrap hero-tor">
+  <div class="grill" aria-hidden="true">
+  <span class="alov a1"></span><span class="alov a2"></span><span class="alov a3"></span>
+  <i class="chog c1"></i><i class="chog c2"></i><i class="chog c3"></i><i class="chog c4"></i>
+  <i class="chog c5"></i><i class="chog c6"></i><i class="chog c7"></i><i class="chog c8"></i>
+  <i class="chog c9"></i><i class="chog c10"></i><i class="chog c11"></i><i class="chog c12"></i>
+</div>
+<div class="wrap hero-tor">
     <div>
       <div class="holat">
         <span class="nuqta" id="nuqta"></span>
@@ -279,8 +432,66 @@ footer{border-top:1px solid var(--chiziq);padding:48px 0 28px}
 
     <div class="hero-rasm">
       <div class="nishon" aria-hidden="true"><span>YANGI<br>VA ISSIQ</span></div>
-      <img src="img/hero.jpg" alt="Blast Burger taomlari"
-        onerror="this.parentNode.insertAdjacentHTML('beforeend','&lt;div class=&quot;hero-orin&quot;&gt;&lt;b&gt;Bosh rasm bu yerga&lt;/b&gt;&lt;code&gt;img/hero.jpg&lt;/code&gt;&lt;/div&gt;');this.remove()">
+      <div class="taxta" aria-hidden="true"></div>
+      <img src="img/hero.jpg" alt="Blast Burger taomlari" class="hero-foto"
+        onerror="this.closest('.hero-rasm').classList.add('fotosiz');this.remove()">
+      <svg class="brg" viewBox="0 0 320 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="gNon" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F7B733"/><stop offset="1" stop-color="#D98415"/>
+          </linearGradient>
+          <linearGradient id="gNon2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#E9A02A"/><stop offset="1" stop-color="#C77512"/>
+          </linearGradient>
+          <linearGradient id="gKotlet" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9C5429"/><stop offset=".55" stop-color="#70381A"/><stop offset="1" stop-color="#4E2611"/>
+          </linearGradient>
+          <linearGradient id="gPishloq" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFD51C"/><stop offset="1" stop-color="#FFA800"/>
+          </linearGradient>
+          <radialGradient id="gYorug" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FF8A1E" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#FF8A1E" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <ellipse class="yorug" cx="160" cy="175" rx="140" ry="92" fill="url(#gYorug)"/>
+
+        <g class="bug">
+          <path d="M118 74c-12-16 10-24 0-40" /><path d="M160 64c-13-18 11-27 0-44"/>
+          <path d="M202 74c-12-16 10-24 0-40"/>
+        </g>
+
+        <g class="qat q1">
+          <path d="M72 108c0-38 39-62 88-62s88 24 88 62c0 5-4 9-9 9H81c-5 0-9-4-9-9z" fill="url(#gNon)"/>
+          <circle cx="118" cy="86" r="4" fill="#FFE9B5"/><circle cx="160" cy="74" r="4" fill="#FFE9B5"/>
+          <circle cx="202" cy="86" r="4" fill="#FFE9B5"/><circle cx="140" cy="98" r="3.4" fill="#FFE9B5"/>
+          <circle cx="186" cy="98" r="3.4" fill="#FFE9B5"/>
+        </g>
+
+        <g class="qat q2">
+          <path d="M66 124c8-9 22-3 30-9s24-2 32-8 26 0 34-5 26 2 34-3 24 4 32-2c10 10 12 24 4 29H74c-10 0-14-10-8-2z" fill="#4FB03A"/>
+          <path d="M64 128h192c4 0 7 3 7 7s-3 7-7 7H64c-4 0-7-3-7-7s3-7 7-7z" fill="#5FC547"/>
+        </g>
+
+        <g class="qat q3">
+          <path d="M74 144h172l26 26c3 3 1 8-4 8H52c-5 0-7-5-4-8z" fill="url(#gPishloq)"/>
+        </g>
+
+        <g class="qat q4">
+          <rect x="62" y="172" width="196" height="38" rx="19" fill="url(#gKotlet)" stroke="#C97A3C" stroke-width="1.4"/>
+          <path d="M72 180c10-5 24-7 40-7" stroke="#D9924F" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75"/>
+          <circle cx="96" cy="186" r="3" fill="#2E1609" opacity=".6"/>
+          <circle cx="146" cy="196" r="3.4" fill="#2E1609" opacity=".6"/>
+          <circle cx="196" cy="184" r="3" fill="#2E1609" opacity=".6"/>
+          <circle cx="226" cy="196" r="2.6" fill="#2E1609" opacity=".6"/>
+        </g>
+
+        <g class="qat q5">
+          <path d="M76 214h168c6 0 10 5 10 11 0 16-16 27-36 27H102c-20 0-36-11-36-27 0-6 4-11 10-11z" fill="url(#gNon2)"/>
+        </g>
+      </svg>
+      <div class="hero-orin"><b>Bosh rasm bu yerga</b><code>img/hero.jpg</code></div>
     </div>
   </div>
 </header>
@@ -315,6 +526,15 @@ footer{border-top:1px solid var(--chiziq);padding:48px 0 28px}
       <p>Telegram bot yoki qo'ng'iroq orqali.</p>
     </div>
   </div>
+
+  <section class="lenta" aria-label="Taomlar">
+    <div class="lenta-fon"><img src="img/band.jpg" alt="" loading="lazy"></div>
+    <div class="lenta-mat">
+      <p class="skript">Issiq, yangi, tez</p>
+      <h2>HAR KUNI <em>YANGI</em><br>MASALLIQDAN</h2>
+      <p class="lenta-lid">Burger, donar, lavash, hotdog va fri — buyurtmadan keyin tayyorlanadi.</p>
+    </div>
+  </section>
 
   <section id="menyu">
     <div class="sarlavha ochil">
@@ -356,6 +576,14 @@ footer{border-top:1px solid var(--chiziq);padding:48px 0 28px}
       <div class="fil-karta"><h3>YUNUSOBOD</h3><a class="tel" href="tel:+998955118989">95 511 89 89</a><p class="vaqt">08:00 — 03:00</p></div>
       <div class="fil-karta"><h3>KELES</h3><a class="tel" href="tel:+998951990009">95 199 00 09</a><p class="vaqt">08:00 — 03:00</p></div>
       <div class="fil-karta"><h3>G'UNCHA<span class="yangi-tag">YANGI</span></h3><a class="tel" href="tel:+998951438989">95 143 89 89</a><p class="vaqt">08:00 — 03:00</p></div>
+    </div>
+  </section>
+
+  <section class="lenta lenta-kichik" aria-label="Yetkazib berish">
+    <div class="lenta-fon"><img src="img/band2.jpg" alt="" loading="lazy"></div>
+    <div class="lenta-mat">
+      <h2>TUNGI <em>03:00</em> GACHA</h2>
+      <p class="lenta-lid">Kech qolgan ishtahaga ham yetib boramiz.</p>
     </div>
   </section>
 
@@ -412,6 +640,7 @@ footer{border-top:1px solid var(--chiziq);padding:48px 0 28px}
     </div>
     <p class="huquq">Namuna sahifa · Blast Burger uchun tayyorlangan taklif</p>
   </div>
+  <div class="wrap manba">Demo sahifadagi taom suratlari — Pexels’dan olingan bepul litsenziyali namunalar. Yakuniy saytda Blast Burger’ning o‘z suratlari qo‘yiladi.</div>
 </footer>
 
 <script>
@@ -647,6 +876,29 @@ window.BLAST_MENYU = [
 
   chiz(); holat(); ochilish();
   setInterval(holat,30000);
+})();
+
+/* ---- parallaks: lenta fonlari skroll bilan suriladi ---- */
+(function(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var fon = [].slice.call(document.querySelectorAll(".lenta-fon img"));
+  if(!fon.length) return;
+  var kutilmoqda = false;
+  function yangila(){
+    kutilmoqda = false;
+    var vh = window.innerHeight;
+    fon.forEach(function(im){
+      var r = im.parentNode.parentNode.getBoundingClientRect();
+      if(r.bottom < -200 || r.top > vh + 200) return;
+      var p = (r.top + r.height/2 - vh/2) / vh;      /* -1 .. 1 */
+      im.style.transform = "translateY(" + (p * 42).toFixed(1) + "px) scale(1.12)";
+    });
+  }
+  addEventListener("scroll", function(){
+    if(!kutilmoqda){ kutilmoqda = true; requestAnimationFrame(yangila); }
+  }, {passive:true});
+  addEventListener("resize", yangila, {passive:true});
+  yangila();
 })();
 
 </script>
