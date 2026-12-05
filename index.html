@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blast Burger — Toshkent · tungi 03:00 gacha</title>
+<meta name="description" content="Blast Burger: burger, donar, lavash va hotdog. Nazarbek, Damariq, Yunusobod, Keles va G'uncha filiallari. Har kuni 08:00 dan 03:00 gacha, yetkazib berish bilan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fon:#070C1C; --panel:#0E1631; --panel2:#152042; --brend:#1C2A78;
+  --sariq:#FFD51C; --sariq2:#FFB800; --oq:#fff; --xira:#9AA3C0; --chiziq:#1E2A52;
+  --yashil:#35C759; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fon);color:var(--oq);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+img{max-width:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---- demo + topbar ---- */
+.demo-belgi{background:#2B2B2B;color:#fff;text-align:center;font-size:12px;padding:6px 16px}
+.topbar{background:var(--sariq);color:#12183A;padding:11px 0;font-weight:700;font-size:14px}
+.topbar .wrap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center}
+.topbar a{display:inline-flex;align-items:center;gap:7px;background:#12183A;color:var(--sariq);text-decoration:none;padding:8px 18px;border-radius:999px;font-size:13px;transition:.2s}
+.topbar a:hover{background:#1C2A78}
+
+/* ---- nav ---- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(7,12,28,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--chiziq)}
+.nav-ich{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.logo-nishon{width:44px;height:44px;flex:none;display:block;position:relative}
+.logo-nishon img,.logo-nishon svg{width:100%;height:100%;display:block;object-fit:contain}
+.logo-zahira{display:none}
+.fut-logo{display:inline-flex;align-items:center;gap:11px}
+@media (prefers-reduced-motion:no-preference){
+  .logo-nishon{transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+  .logo:hover .logo-nishon{transform:rotate(-8deg) scale(1.06)}
+}
+.logo-mat{font-family:"Archivo",sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--oq);line-height:1}
+.logo-mat b{color:var(--sariq);font-weight:800}
+.logo-mat small{display:block;font-size:9px;letter-spacing:.3em;color:var(--xira);font-weight:600;margin-top:2px}
+.nav-link{display:flex;gap:30px;align-items:center}
+.nav-link a{color:var(--xira);text-decoration:none;font-size:15px;font-weight:600;position:relative;padding:5px 0;transition:color .2s}
+.nav-link a:hover,.nav-link a.aktiv{color:var(--oq)}
+.nav-link a.aktiv::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--sariq);border-radius:3px}
+.nav-ong{display:flex;align-items:center;gap:14px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:inherit;font-size:15px;font-weight:700;padding:13px 26px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:.22s;white-space:nowrap}
+.btn-sariq{background:var(--sariq);color:#12183A}
+.btn-sariq:hover{background:var(--sariq2);transform:translateY(-2px)}
+.btn-chiziq{border-color:rgba(255,255,255,.25);color:var(--oq)}
+.btn-chiziq:hover{border-color:var(--sariq);color:var(--sariq)}
+.savat{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--chiziq);display:grid;place-items:center;color:var(--oq);background:transparent;cursor:pointer;transition:.2s}
+.savat:hover{border-color:var(--sariq);color:var(--sariq)}
+.savat b{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:999px;background:var(--sariq);color:#12183A;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+
+/* ---- hero ---- */
+.hero{position:relative;padding:60px 0 56px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(760px 460px at 72% 36%, rgba(255,213,28,.16), transparent 68%),
+             radial-gradient(620px 380px at 10% 80%, rgba(28,42,120,.5), transparent 70%)}
+.hero-tor{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.holat{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;border:1px solid var(--chiziq);background:rgba(14,22,49,.8);font-size:14px;font-weight:600;margin-bottom:20px}
+.nuqta{width:9px;height:9px;border-radius:50%;background:var(--yashil);flex:none;box-shadow:0 0 0 4px rgba(53,199,89,.18)}
+.nuqta.off{background:var(--sariq2);box-shadow:0 0 0 4px rgba(255,184,0,.18)}
+.holat-vaqt{color:var(--xira);font-weight:500}
+h1{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(40px,5.6vw,68px);line-height:1.02;letter-spacing:-.03em}
+h1 .s{color:var(--sariq)}
+.skript{font-family:"Caveat",cursive;font-size:clamp(28px,3.4vw,40px);color:var(--oq);line-height:1;margin-top:10px;position:relative;display:inline-block}
+.skript::after{content:"";position:absolute;left:4%;right:4%;bottom:-6px;height:3px;background:var(--sariq);border-radius:3px}
+.lid{margin:22px 0 28px;font-size:17px;color:#B9C0D8;max-width:44ch}
+.hero-amal{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.xus{display:flex;gap:28px;flex-wrap:wrap}
+.xus div{display:flex;align-items:center;gap:11px}
+.xus svg{width:30px;height:30px;color:var(--sariq);flex:none}
+.xus b{display:block;font-size:14px;font-weight:700}
+.xus span{font-size:13px;color:var(--xira)}
+
+.hero-rasm{position:relative;display:grid;place-items:center;min-height:380px}
+.hero-rasm img{width:100%;border-radius:22px;object-fit:cover;aspect-ratio:4/3}
+.hero-orin{width:100%;aspect-ratio:4/3;border-radius:22px;border:2px dashed #2A3766;display:grid;place-items:center;text-align:center;color:#55618C;padding:26px;background:rgba(14,22,49,.6)}
+.hero-orin b{display:block;color:var(--sariq);font-size:15px;margin-bottom:6px}
+.hero-orin code{font-size:13px;color:#7D88B4}
+.nishon{position:absolute;top:8px;right:8px;width:104px;height:104px;border-radius:50%;background:var(--sariq);color:#12183A;display:grid;place-items:center;text-align:center;font-family:"Archivo";font-weight:800;font-size:13px;line-height:1.2;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+
+/* ---- toifa paneli ---- */
+.toifa-panel{background:var(--oq);border-radius:20px;padding:10px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0 70px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.toifa{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;border:0;background:transparent;border-radius:14px;cursor:pointer;color:#12183A;font-family:inherit;font-size:13px;font-weight:700;transition:.2s}
+.toifa:hover{background:#F2F4FB}
+.toifa.aktiv{background:var(--sariq)}
+.toifa svg{width:32px;height:32px;color:#1C2A78}
+
+/* ---- sarlavha ---- */
+.sarlavha{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.sarlavha h2{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em}
+.sarlavha h2 em{font-style:normal;color:var(--sariq)}
+.sarlavha p{color:var(--xira);font-size:15px;margin-top:5px}
+
+/* ---- filtr + setka ---- */
+.filtr{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+.chip{padding:9px 19px;border-radius:999px;border:1px solid var(--chiziq);background:transparent;color:var(--xira);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.chip:hover{color:var(--oq);border-color:#2E3C6E}
+.chip.aktiv{background:var(--sariq);border-color:var(--sariq);color:#12183A}
+
+.setka{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.karta{background:var(--panel);border:1px solid var(--chiziq);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:10px;transition:.24s;position:relative}
+.karta:hover{border-color:var(--sariq);transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.rasm{aspect-ratio:1;border-radius:12px;background:var(--panel2);display:grid;place-items:center;overflow:hidden}
+.rasm img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.karta:hover .rasm img{transform:scale(1.08)}
+.rasm .harf{font-family:"Archivo";font-size:44px;font-weight:800;color:#26315C}
+.karta .nom{font-size:15px;font-weight:700;line-height:1.3;flex:1}
+.karta .toi{font-size:12px;color:var(--xira);font-weight:600}
+.karta .pas{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.narx{font-family:"Archivo";font-size:18px;font-weight:800;color:var(--sariq);white-space:nowrap}
+.qosh{width:38px;height:38px;border-radius:11px;border:0;background:var(--sariq);color:#12183A;font-size:22px;line-height:1;cursor:pointer;flex:none;font-weight:700;transition:.2s}
+.qosh:hover{background:var(--sariq2);transform:scale(1.08)}
+.hit{position:absolute;top:18px;left:18px;z-index:2;font-size:10px;font-weight:800;color:#12183A;background:var(--sariq);padding:4px 10px;border-radius:999px;letter-spacing:.05em}
+
+/* ---- 3 ta plitka ---- */
+.plitka{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:70px 0}
+.pl{border-radius:20px;padding:28px 26px;min-height:168px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.pl h3{font-family:"Archivo";font-weight:800;font-size:23px;line-height:1.15}
+.pl p{font-size:14px;opacity:.9}
+.pl .katta{font-family:"Archivo";font-weight:800;font-size:34px;line-height:1}
+.pl-sariq{background:linear-gradient(135deg,var(--sariq),var(--sariq2));color:#12183A}
+.pl-navy{background:var(--brend);color:#fff}
+.pl-navy .katta{color:var(--sariq)}
+.pl-qora{background:var(--panel);border:1px solid var(--chiziq)}
+.pl-qora .katta{color:var(--sariq)}
+
+/* ---- nega biz ---- */
+.nega{background:var(--oq);border-radius:24px;padding:40px 34px;color:#12183A;margin:0 0 70px}
+.nega h2{font-family:"Archivo";font-weight:800;font-size:clamp(23px,3vw,32px);text-align:center;margin-bottom:30px;letter-spacing:-.02em}
+.nega h2 em{font-style:normal;color:#1C2A78}
+.nega-tor{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.nega-el{text-align:center}
+.nega-ik{width:58px;height:58px;border-radius:50%;background:#FFF6D1;display:grid;place-items:center;margin:0 auto 13px}
+.nega-ik svg{width:27px;height:27px;color:#1C2A78}
+.nega-el b{display:block;font-size:16px;font-weight:800;margin-bottom:5px}
+.nega-el p{font-size:14px;color:#5A6388;line-height:1.55}
+
+/* ---- filiallar ---- */
+.fil-setka{display:grid;grid-template-columns:repeat(auto-fit,minmax(214px,1fr));gap:16px}
+.fil-karta{background:var(--panel);border:1px solid var(--chiziq);border-radius:var(--radius);padding:24px 20px;transition:.24s}
+.fil-karta:hover{border-color:var(--sariq);transform:translateY(-5px)}
+.fil-karta h3{font-family:"Archivo";font-weight:800;font-size:19px;letter-spacing:-.01em}
+.fil-karta .tel{display:block;margin-top:9px;font-size:19px;color:var(--sariq);text-decoration:none;font-weight:700}
+.fil-karta .vaqt{margin-top:6px;font-size:13px;color:var(--xira)}
+.yangi-tag{font-size:10px;font-weight:800;color:#12183A;background:var(--sariq);padding:3px 8px;border-radius:999px;margin-left:7px;vertical-align:middle}
+
+/* ---- bot CTA ---- */
+.bot-cta{background:var(--brend);border-radius:24px;padding:44px 36px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin:70px 0}
+.bot-cta h2{font-family:"Archivo";font-weight:800;font-size:clamp(23px,3.2vw,34px);letter-spacing:-.02em}
+.bot-cta h2 em{font-style:normal;color:var(--sariq)}
+.bot-cta p{color:#C3CAE6;margin-top:9px;font-size:16px;max-width:52ch}
+
+/* ---- footer ---- */
+footer{border-top:1px solid var(--chiziq);padding:48px 0 28px}
+.fut{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:30px}
+.fut h4{font-family:"Archivo";font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--sariq);margin-bottom:15px}
+.fut a,.fut p{color:#A9B1CE;text-decoration:none;font-size:15px;display:block;margin-bottom:9px}
+.fut a:hover{color:var(--sariq)}
+.huquq{text-align:center;color:#5A6388;font-size:13px;margin-top:34px;padding-top:22px;border-top:1px solid var(--chiziq)}
+
+/* ---- animatsiya ---- */
+.ochil{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.ochil.kor{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .ochil{opacity:1;transform:none;transition:none}
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+@media (prefers-reduced-motion:no-preference){
+  .nuqta{animation:puls 2.2s ease-in-out infinite}
+  @keyframes puls{0%,100%{opacity:1}50%{opacity:.4}}
+  .hero-rasm{animation:suz 6s ease-in-out infinite}
+  @keyframes suz{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .nishon{animation:tebran 7s ease-in-out infinite}
+  @keyframes tebran{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+}
+
+@media(max-width:1000px){
+  .hero-tor{grid-template-columns:1fr}
+  .toifa-panel{grid-template-columns:repeat(3,1fr)}
+  .plitka{grid-template-columns:1fr}
+  .nega-tor{grid-template-columns:repeat(2,1fr)}
+  .bot-cta{grid-template-columns:1fr}
+  .fut{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  .nav-link{display:none}
+  .toifa-panel{grid-template-columns:repeat(2,1fr)}
+  .nega-tor{grid-template-columns:1fr}
+  .setka{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+  .nega{padding:30px 20px}
+  .xus{gap:18px}
+  .fut{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+
+<div class="demo-belgi">DEMO — Blast Burger uchun tayyorlangan taklif namunasi. Rasmiy sayt emas.</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Har kuni 08:00 dan tungi 03:00 gacha · 5 filial · yetkazib berish</span>
+    <a href="https://t.me/BlastBurger_bot" target="_blank" rel="noopener">Botdan buyurtma →</a>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="wrap nav-ich">
+    <a class="logo" href="#">
+      <span class="logo-nishon">
+        <img src="img/logo.png" alt="Blast Burger" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <svg class="logo-zahira" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="31" fill="#0B1430"/>
+          <circle cx="32" cy="32" r="28.5" fill="none" stroke="#FFD51C" stroke-width="2.2"/>
+          <path fill="#FFD51C" d="M16 29.5c0-8.2 7.2-13.5 16-13.5s16 5.3 16 13.5c0 1.1-.9 2-2 2H18c-1.1 0-2-.9-2-2z"/>
+          <circle cx="25" cy="24" r="1.5" fill="#0B1430"/><circle cx="32" cy="21.5" r="1.5" fill="#0B1430"/><circle cx="39" cy="24" r="1.5" fill="#0B1430"/>
+          <rect x="15" y="34" width="34" height="4.6" rx="2.3" fill="#FFD51C"/>
+          <path fill="#FFD51C" d="M16 41.5h32c0 4.6-3.6 7.5-8 7.5H24c-4.4 0-8-2.9-8-7.5z"/>
+        </svg>
+      </span>
+      <span class="logo-mat">BLAST<b>.</b>BURGER<small>TOSHKENT</small></span>
+    </a>
+    <div class="nav-link">
+      <a href="#mashhur" class="aktiv">Bosh sahifa</a>
+      <a href="#menyu">Menyu</a>
+      <a href="#filiallar">Filiallar</a>
+      <a href="#aloqa">Aloqa</a>
+    </div>
+    <div class="nav-ong">
+      <a class="btn btn-sariq" href="https://t.me/BlastBurger_bot" target="_blank" rel="noopener">Buyurtma berish</a>
+      <button class="savat" id="savat" aria-label="Savat">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.3a1.6 1.6 0 0 0 1.6 1.2h8.3a1.6 1.6 0 0 0 1.6-1.2L21 7H6"/></svg>
+        <b id="savat-son">0</b>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-tor">
+    <div>
+      <div class="holat">
+        <span class="nuqta" id="nuqta"></span>
+        <span id="holat-matn">Hozir ochiq</span>
+        <span class="holat-vaqt" id="holat-vaqt"></span>
+      </div>
+      <h1>MAZALI TAOM.<br><span class="s">YAXSHI KAYFIYAT.</span></h1>
+      <p class="skript">Tungi uchgacha ochiq</p>
+      <p class="lid">Burger, donar, lavash va hotdog — har kuni yangi masalliqlardan. Besh filial, issiq yetkazib berish.</p>
+      <div class="hero-amal">
+        <a class="btn btn-sariq" id="asosiy-cta" href="https://t.me/BlastBurger_bot" target="_blank" rel="noopener">Buyurtma berish →</a>
+        <a class="btn btn-chiziq" href="#menyu">Menyuni ko'rish</a>
+      </div>
+      <div class="xus">
+        <div>
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h14V9H3zM17 13h6l4 4v3h-10z"/><circle cx="8" cy="24" r="2.4"/><circle cx="22" cy="24" r="2.4"/></svg>
+          <span><b>Tez yetkazish</b><span>Eng yaqin filialdan</span></span>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="13" r="8"/><path d="M11 20l-2 9 7-4 7 4-2-9"/></svg>
+          <span><b>Yangi masalliq</b><span>Har kuni tayyorlanadi</span></span>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg>
+          <span><b>08:00 — 03:00</b><span>Kechasi ham ochiq</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-rasm">
+      <div class="nishon" aria-hidden="true"><span>YANGI<br>VA ISSIQ</span></div>
+      <img src="img/hero.jpg" alt="Blast Burger taomlari"
+        onerror="this.parentNode.insertAdjacentHTML('beforeend','&lt;div class=&quot;hero-orin&quot;&gt;&lt;b&gt;Bosh rasm bu yerga&lt;/b&gt;&lt;code&gt;img/hero.jpg&lt;/code&gt;&lt;/div&gt;');this.remove()">
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="toifa-panel ochil" id="toifa-panel"></div>
+
+  <section id="mashhur">
+    <div class="sarlavha ochil">
+      <div><h2>MASHHUR <em>TAOMLAR</em></h2><p>Eng ko'p buyurtma qilinadiganlari</p></div>
+      <a class="btn btn-chiziq" href="#menyu">Butun menyu →</a>
+    </div>
+    <div class="setka ochil" id="mashhur-setka"></div>
+  </section>
+
+  <div class="plitka ochil">
+    <div class="pl pl-sariq">
+      <h3>TUNGI SMENA</h3>
+      <p class="katta">03:00</p>
+      <p>Kech qolgan bo'lsangiz ham oshxonamiz yonib turadi.</p>
+    </div>
+    <div class="pl pl-navy">
+      <h3>FILIALLAR</h3>
+      <p class="katta">5 ta</p>
+      <p>Nazarbek, Damariq, Yunusobod, Keles, G'uncha.</p>
+    </div>
+    <div class="pl pl-qora">
+      <h3>YETKAZIB BERISH</h3>
+      <p class="katta">Bor</p>
+      <p>Telegram bot yoki qo'ng'iroq orqali.</p>
+    </div>
+  </div>
+
+  <section id="menyu">
+    <div class="sarlavha ochil">
+      <div><h2>BUTUN <em>MENYU</em></h2><p id="menyu-son"></p></div>
+    </div>
+    <div class="filtr ochil" id="filtr"></div>
+    <div class="setka" id="setka"></div>
+  </section>
+
+  <section class="nega ochil">
+    <h2>NEGA <em>BLAST BURGER</em>?</h2>
+    <div class="nega-tor">
+      <div class="nega-el">
+        <div class="nega-ik"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg></div>
+        <b>Tungi 03:00 gacha</b><p>Shahardagi kam joy shuncha kech ishlaydi.</p>
+      </div>
+      <div class="nega-el">
+        <div class="nega-ik"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28s-10-6-10-14a10 10 0 0 1 20 0c0 8-10 14-10 14z"/><circle cx="16" cy="14" r="3.4"/></svg></div>
+        <b>Besh filial</b><p>Nazarbek, Damariq, Yunusobod, Keles, G'uncha.</p>
+      </div>
+      <div class="nega-el">
+        <div class="nega-ik"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h14V9H3zM17 13h6l4 4v3h-10z"/><circle cx="8" cy="24" r="2.4"/><circle cx="22" cy="24" r="2.4"/></svg></div>
+        <b>Yetkazib berish</b><p>Issiqligicha eshigingizgacha olib boramiz.</p>
+      </div>
+      <div class="nega-el">
+        <div class="nega-ik"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 6L4 15l7 3 2 8 4-5 7 5z"/></svg></div>
+        <b>Telegram bot</b><p>Menyuni ko'rib, bir necha bosqichda buyurtma.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="filiallar">
+    <div class="sarlavha ochil">
+      <div><h2>BIZNING <em>FILIALLAR</em></h2><p>Har biri 08:00 dan tungi 03:00 gacha</p></div>
+    </div>
+    <div class="fil-setka ochil">
+      <div class="fil-karta"><h3>NAZARBEK</h3><a class="tel" href="tel:+998951428989">95 142 89 89</a><p class="vaqt">08:00 — 03:00</p></div>
+      <div class="fil-karta"><h3>DAMARIQ</h3><a class="tel" href="tel:+998954118989">95 411 89 89</a><p class="vaqt">08:00 — 03:00</p></div>
+      <div class="fil-karta"><h3>YUNUSOBOD</h3><a class="tel" href="tel:+998955118989">95 511 89 89</a><p class="vaqt">08:00 — 03:00</p></div>
+      <div class="fil-karta"><h3>KELES</h3><a class="tel" href="tel:+998951990009">95 199 00 09</a><p class="vaqt">08:00 — 03:00</p></div>
+      <div class="fil-karta"><h3>G'UNCHA<span class="yangi-tag">YANGI</span></h3><a class="tel" href="tel:+998951438989">95 143 89 89</a><p class="vaqt">08:00 — 03:00</p></div>
+    </div>
+  </section>
+
+  <section class="bot-cta ochil" id="aloqa">
+    <div>
+      <h2>BUYURTMANI <em>BOTDAN</em> BERING</h2>
+      <p>Menyuni ko'rasiz, taomni tanlaysiz va bir necha bosqichda buyurtmani rasmiylashtirasiz. Qo'ng'iroq qilish shart emas.</p>
+    </div>
+    <a class="btn btn-sariq" href="https://t.me/BlastBurger_bot" target="_blank" rel="noopener">Telegram botni ochish →</a>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fut">
+      <div>
+        <span class="logo fut-logo">
+          <span class="logo-nishon">
+            <img src="img/logo.png" alt="Blast Burger" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <svg class="logo-zahira" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="31" fill="#0B1430"/>
+              <circle cx="32" cy="32" r="28.5" fill="none" stroke="#FFD51C" stroke-width="2.2"/>
+              <path fill="#FFD51C" d="M16 29.5c0-8.2 7.2-13.5 16-13.5s16 5.3 16 13.5c0 1.1-.9 2-2 2H18c-1.1 0-2-.9-2-2z"/>
+              <circle cx="25" cy="24" r="1.5" fill="#0B1430"/><circle cx="32" cy="21.5" r="1.5" fill="#0B1430"/><circle cx="39" cy="24" r="1.5" fill="#0B1430"/>
+              <rect x="15" y="34" width="34" height="4.6" rx="2.3" fill="#FFD51C"/>
+              <path fill="#FFD51C" d="M16 41.5h32c0 4.6-3.6 7.5-8 7.5H24c-4.4 0-8-2.9-8-7.5z"/>
+            </svg>
+          </span>
+          <span class="logo-mat">BLAST<b>.</b>BURGER<small>TOSHKENT</small></span>
+        </span>
+        <p style="margin-top:15px;max-width:32ch">Toshkent va Toshkent viloyatida besh filial. Har kuni tungi 03:00 gacha.</p>
+      </div>
+      <div>
+        <h4>SAHIFALAR</h4>
+        <a href="#mashhur">Mashhur taomlar</a>
+        <a href="#menyu">Menyu</a>
+        <a href="#filiallar">Filiallar</a>
+      </div>
+      <div>
+        <h4>TOIFALAR</h4>
+        <a href="#menyu" data-toifa="burger">Burger va lavash</a>
+        <a href="#menyu" data-toifa="salat">Salat va gazak</a>
+        <a href="#menyu" data-toifa="sovuq">Sovuq ichimliklar</a>
+        <a href="#menyu" data-toifa="muz">Muzqaymoq</a>
+      </div>
+      <div>
+        <h4>ALOQA</h4>
+        <a href="https://t.me/BlastBurger_bot" target="_blank" rel="noopener">Telegram: BlastBurger_bot</a>
+        <a href="https://instagram.com/blast_burger_tashkent" target="_blank" rel="noopener">Instagram: blast_burger_tashkent</a>
+        <p>Har kuni 08:00 — 03:00</p>
+      </div>
+    </div>
+    <p class="huquq">Namuna sahifa · Blast Burger uchun tayyorlangan taklif</p>
+  </div>
+</footer>
+
+<script>
+window.BLAST_MENYU = [
+  {k:"burger", n:"Mini Hotdog Karalevskiy", p:24000},
+  {k:"burger", n:"Hotdog Karalevskiy", p:33000},
+  {k:"burger", n:"Hotdog", p:24000},
+  {k:"burger", n:"Mini Blast", p:38000},
+  {k:"burger", n:"Blast", p:46000, hit:true},
+  {k:"burger", n:"Chizburger", p:42000},
+  {k:"burger", n:"BIG CHIZBURGER", p:52000},
+  {k:"burger", n:"GAMBURGER", p:38000},
+  {k:"burger", n:"BIG GAMBURGER", p:46000, hit:true},
+  {k:"burger", n:"Columbia", p:52000},
+  {k:"burger", n:"Donar", p:42000},
+  {k:"burger", n:"Mini Donar", p:38000},
+  {k:"burger", n:"Donar Bludo", p:62000},
+  {k:"burger", n:"Lavash", p:45000},
+  {k:"burger", n:"Mini Lavash", p:38000},
+  {k:"burger", n:"Sirli Lavash", p:48000},
+  {k:"burger", n:"Xaggi", p:50000},
+  {k:"burger", n:"Xaggi mini", p:42000},
+  {k:"burger", n:"Klab sendvich", p:46000},
+  {k:"burger", n:"FRI", p:18000},
+
+  {k:"salat", n:"Stripsi", p:25000},
+  {k:"salat", n:"Krilishki", p:25000},
+  {k:"salat", n:"Baytsi", p:18000},
+  {k:"salat", n:"Sirniye sharik", p:18000},
+  {k:"salat", n:"Sirniye palochki", p:25000},
+  {k:"salat", n:"Derevyanski fri", p:20000},
+  {k:"salat", n:"Karomil salat", p:10000},
+  {k:"salat", n:"Olivie salat", p:30000},
+  {k:"salat", n:"Sezar", p:30000},
+  {k:"salat", n:"Rukkola", p:30000},
+  {k:"salat", n:"Yaponskiy", p:30000},
+  {k:"salat", n:"Damskiy", p:32000},
+  {k:"salat", n:"Mujskoy Kapriz", p:32000},
+  {k:"salat", n:"Guruch", p:10000},
+  {k:"salat", n:"Sous va mayonez", p:4000},
+  {k:"salat", n:"Xalapeno", p:4000},
+
+  {k:"issiq", n:"Oddiy choy", p:5000},
+  {k:"issiq", n:"Limon choy", p:8000},
+  {k:"issiq", n:"Qulupnayli choy", p:10000},
+  {k:"issiq", n:"Olchali choy", p:12000},
+  {k:"issiq", n:"Malina choy", p:12000},
+  {k:"issiq", n:"Malina va imbir choy", p:12000},
+  {k:"issiq", n:"Kofe 3/1", p:8000},
+  {k:"issiq", n:"Qora kofe", p:8000},
+
+  {k:"sovuq", n:"Moxito Klassicheskiy", p:20000},
+  {k:"sovuq", n:"Moxito Klubnichniy", p:20000},
+  {k:"sovuq", n:"Moxito banochniy", p:15000},
+  {k:"sovuq", n:"Limonad Tarxun", p:20000},
+  {k:"sovuq", n:"Limonad Mango-marakuya", p:20000},
+  {k:"sovuq", n:"Limonad golubaya laguna", p:20000},
+  {k:"sovuq", n:"Yagodniy aysti", p:20000},
+  {k:"sovuq", n:"Razliv Cola", p:10000},
+  {k:"sovuq", n:"Razliv Fanta", p:10000},
+  {k:"sovuq", n:"Coca cola 0.5L", p:10000},
+  {k:"sovuq", n:"Coca cola 1L", p:14000},
+  {k:"sovuq", n:"Coca cola 1.5L", p:18000},
+  {k:"sovuq", n:"Pepsi 0.5L", p:10000},
+  {k:"sovuq", n:"Pepsi 1L", p:14000},
+  {k:"sovuq", n:"Pepsi 1.5L", p:18000},
+  {k:"sovuq", n:"Sprite 0.5L", p:10000},
+  {k:"sovuq", n:"Sprite 1L", p:14000},
+  {k:"sovuq", n:"Sprite 1.5L", p:18000},
+  {k:"sovuq", n:"Fanta 0.5L", p:10000},
+  {k:"sovuq", n:"Fanta 1L", p:14000},
+  {k:"sovuq", n:"Fanta 1.5L", p:18000},
+  {k:"sovuq", n:"Chernogolovka 1.5L", p:13000},
+  {k:"sovuq", n:"Fuse tea 0.5L", p:8000},
+  {k:"sovuq", n:"Fuse tea 1L", p:12000},
+  {k:"sovuq", n:"Ays tea 0.5L", p:7000},
+  {k:"sovuq", n:"Ays tea 1.25L", p:10000},
+  {k:"sovuq", n:"Multifrukt sok", p:15000},
+  {k:"sovuq", n:"Shaftoli sok", p:15000},
+  {k:"sovuq", n:"Olchali sok", p:15000},
+  {k:"sovuq", n:"Olmali sok", p:15000},
+  {k:"sovuq", n:"Detskiy sok", p:5000},
+  {k:"sovuq", n:"Bez gaz 0.5L", p:4000},
+  {k:"sovuq", n:"Bez gaz 1L", p:5000},
+  {k:"sovuq", n:"Bez gaz 1.5L", p:6000},
+
+  {k:"energy", n:"Red Bull", p:25000},
+  {k:"energy", n:"Adrenalin 0.5", p:17000},
+  {k:"energy", n:"Adrenalin 0.25", p:11000},
+  {k:"energy", n:"Flash", p:12000},
+  {k:"energy", n:"Gorilla", p:12000},
+  {k:"energy", n:"18+", p:12000},
+
+  {k:"muz", n:"Molochniy 0.5kg", p:50000},
+  {k:"muz", n:"Shokolad 0.5kg", p:50000},
+  {k:"muz", n:"Banan 0.5kg", p:50000},
+  {k:"muz", n:"Malina 0.5kg", p:50000}
+];
+
+</script>
+<script>
+(function(){
+  "use strict";
+  var M = window.BLAST_MENYU || [];
+  var BOT = "https://t.me/BlastBurger_bot";
+  var MASHHUR = ["Blast","BIG GAMBURGER","Donar","Lavash","FRI"];
+
+  var TOIFA = [
+    {k:"burger", nom:"Burger va lavash", ik:"burger"},
+    {k:"salat",  nom:"Salat va gazak",   ik:"fri"},
+    {k:"issiq",  nom:"Issiq ichimlik",   ik:"choy"},
+    {k:"sovuq",  nom:"Sovuq ichimlik",   ik:"stakan"},
+    {k:"energy", nom:"Energetik",        ik:"energiya"},
+    {k:"muz",    nom:"Muzqaymoq",        ik:"muz"}
+  ];
+  var IK = {
+    burger:'<path d="M5 15h22M5 15c0-6 5-9 11-9s11 3 11 9"/><path d="M6 19.5h20"/><path d="M7 23h18c0 2.2-2 3.5-4 3.5H11c-2 0-4-1.3-4-3.5z"/>',
+    fri:'<path d="M9 13l1 14h12l1-14"/><path d="M9 13h14"/><path d="M12 13V6m4 7V4m4 9V7"/>',
+    choy:'<path d="M7 11h15v9a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6z"/><path d="M22 14h3a3 3 0 0 1 0 6h-3"/><path d="M12 7V4m4 3V4"/>',
+    stakan:'<path d="M9 9h14l-2 18H11z"/><path d="M9 9l-1-4h16l-1 4"/><path d="M19 4l2-2"/>',
+    energiya:'<rect x="10" y="4" width="12" height="24" rx="3"/><path d="M17 10l-4 7h4l-1 5"/>',
+    muz:'<path d="M10 13a6 6 0 0 1 12 0"/><path d="M8 15h16l-7 13z"/>'
+  };
+  var NOMI = {burger:"Burger va lavash",salat:"Salat va gazak",issiq:"Issiq ichimlik",sovuq:"Sovuq ichimlik",energy:"Energetik",muz:"Muzqaymoq"};
+
+  function pul(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function fayl(n){ return n.toLowerCase().replace(/['\u2019`]/g,"").replace(/[^a-z0-9]+/gi,"-").replace(/^-+|-+$/g,""); }
+
+  function kartaHTML(x){
+    var f = fayl(x.n), h = esc(x.n.charAt(0).toUpperCase());
+    return '<article class="karta">'+
+      (x.hit?'<span class="hit">HIT</span>':'')+
+      '<div class="rasm"><img src="img/'+f+'.jpg" alt="'+esc(x.n)+'" loading="lazy" '+
+        'onerror="this.parentNode.innerHTML=\'<span class=&quot;harf&quot;>'+h+'</span>\'"></div>'+
+      '<span class="toi">'+esc(NOMI[x.k]||"")+'</span>'+
+      '<h3 class="nom">'+esc(x.n)+'</h3>'+
+      '<div class="pas"><span class="narx">'+pul(x.p)+" so'm"+'</span>'+
+      '<button class="qosh" data-nom="'+esc(x.n)+'" aria-label="'+esc(x.n)+' savatga">+</button></div>'+
+    '</article>';
+  }
+
+  /* toifa paneli */
+  var tp = document.getElementById("toifa-panel");
+  if(tp){
+    tp.innerHTML = TOIFA.map(function(c){
+      return '<button class="toifa" data-k="'+c.k+'">'+
+        '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IK[c.ik]+'</svg>'+
+        '<span>'+esc(c.nom)+'</span></button>';
+    }).join("");
+  }
+
+  /* mashhur */
+  var ms = document.getElementById("mashhur-setka");
+  if(ms){
+    var top = MASHHUR.map(function(nom){
+      return M.filter(function(x){ return x.n === nom; })[0];
+    }).filter(Boolean);
+    ms.innerHTML = top.map(kartaHTML).join("");
+  }
+
+  /* filtr + menyu */
+  var filtr=document.getElementById("filtr"), setka=document.getElementById("setka"), son=document.getElementById("menyu-son");
+  var joriy="hammasi";
+  if(filtr){
+    var lst=[{k:"hammasi",nom:"Hammasi"}].concat(TOIFA.map(function(c){return{k:c.k,nom:c.nom};}));
+    filtr.innerHTML = lst.map(function(c,i){
+      return '<button class="chip'+(i===0?" aktiv":"")+'" data-k="'+c.k+'">'+esc(c.nom)+'</button>';
+    }).join("");
+  }
+  function chiz(){
+    var ro = (joriy==="hammasi") ? M : M.filter(function(x){ return x.k===joriy; });
+    setka.innerHTML = ro.map(kartaHTML).join("");
+    if(son) son.textContent = ro.length+" ta mahsulot";
+  }
+  function tanla(k){
+    joriy=k;
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(c){ c.classList.toggle("aktiv",c.dataset.k===k); });
+    Array.prototype.forEach.call(document.querySelectorAll(".toifa"),function(c){ c.classList.toggle("aktiv",c.dataset.k===k); });
+    chiz();
+  }
+
+  document.addEventListener("click",function(e){
+    var chip=e.target.closest(".chip");
+    if(chip){ tanla(chip.dataset.k); return; }
+    var toi=e.target.closest(".toifa");
+    if(toi){ tanla(toi.dataset.k); document.getElementById("menyu").scrollIntoView({behavior:"smooth"}); return; }
+    var fu=e.target.closest("[data-toifa]");
+    if(fu){ tanla(fu.dataset.toifa); return; }
+    if(e.target.closest(".qosh")){ soni++; if(badge) badge.textContent=soni; return; }
+    if(e.target.closest("#savat")){ window.open(BOT,"_blank","noopener"); }
+  });
+
+  var soni=0, badge=document.getElementById("savat-son");
+
+  /* ish vaqti */
+  var hm=document.getElementById("holat-matn"), hv=document.getElementById("holat-vaqt"),
+      nq=document.getElementById("nuqta"), cta=document.getElementById("asosiy-cta");
+  function daqiqa(){
+    var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tashkent",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+    var h=0,m=0; p.forEach(function(x){ if(x.type==="hour")h=+x.value; if(x.type==="minute")m=+x.value; });
+    return h*60+m;
+  }
+  function qoldiq(d){ var s=Math.floor(d/60),q=d%60; return s&&q?s+" soat "+q+" daqiqa":s?s+" soat":q+" daqiqa"; }
+  function holat(){
+    if(!hm) return;
+    var n=daqiqa(), ochiq=(n>=480||n<180);
+    if(ochiq){
+      var qol=(n>=480?1620:180)-n;
+      hm.textContent="Hozir ochiq";
+      hv.textContent = qol>180 ? "— 03:00 gacha" : "— yopilishiga "+qoldiq(qol);
+      nq.classList.remove("off");
+      if(cta) cta.textContent="Buyurtma berish →";
+    }else{
+      hm.textContent="Hozir yopiq";
+      hv.textContent="— ochilishiga "+qoldiq(480-n);
+      nq.classList.add("off");
+      if(cta) cta.textContent="08:00 ga oldindan buyurtma →";
+    }
+  }
+
+  /* scroll ochilish */
+  function ochilish(){
+    var el=document.querySelectorAll(".ochil");
+    if(!("IntersectionObserver" in window)){
+      Array.prototype.forEach.call(el,function(x){x.classList.add("kor");}); return;
+    }
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("kor"); io.unobserve(e.target); } });
+    },{threshold:.1, rootMargin:"0px 0px -40px 0px"});
+    Array.prototype.forEach.call(el,function(x){ io.observe(x); });
+  }
+
+  chiz(); holat(); ochilish();
+  setInterval(holat,30000);
+})();
+
+</script>
+</body>
+</html>
